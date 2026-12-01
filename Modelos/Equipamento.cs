@@ -1,40 +1,30 @@
-namespace SistemaDeEmprestimo.Modelos
+namespace SistemaDeEmprestimo.Modelos;
+
+public class Equipamento
 {
-    public class Equipamento
+    public int Id { get; private set; }
+    public string Nome { get; private set; }
+    public bool Disponivel { get; private set; }
+
+    public Equipamento(int id, string nome)
     {
-        public int Id { get; }
-        public string Nome { get; private set; }
-        public bool Disponivel { get; private set; }
+        Id = id;
+        Nome = nome;
+        Disponivel = true;
+    }
 
-        public Equipamento(int id, string nome)
-        {
-            if (id <= 0)
-                throw new ArgumentException("O identificador deve ser positivo.");
+    public void AlterarNome(string nome)
+    {
+        Nome = nome;
+    }
 
-            if (string.IsNullOrWhiteSpace(nome))
-                throw new ArgumentException("O nome não pode estar vazio.");
+    public void MarcarIndisponivel()
+    {
+        Disponivel = false;
+    }
 
-            Id = id;
-            Nome = nome.Trim();
-            Disponivel = true;
-        }
-
-        public void AlterarDados(string novoNome)
-        {
-            if (string.IsNullOrWhiteSpace(novoNome))
-                throw new ArgumentException("O nome não pode estar vazio.");
-
-            Nome = novoNome.Trim();
-        }
-
-        public void MarcarIndisponivel()
-        {
-            Disponivel = false;
-        }
-
-        public void MarcarDisponivel()
-        {
-            Disponivel = true;
-        }
+    public void MarcarDisponivel()
+    {
+        Disponivel = true;
     }
 }
