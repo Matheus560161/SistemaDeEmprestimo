@@ -35,10 +35,10 @@ public class MenuConsole
             if (opcao == 1)
             {
                 Console.Write("Nome: ");
-                string nome = Console.ReadLine();
+                string nome = Console.ReadLine()!;
 
                 Console.Write("Email: ");
-                string email = Console.ReadLine();
+                string email = Console.ReadLine()!;
 
                 if (usuarios.Cadastrar(nome, email))
                     Console.WriteLine("Usuario cadastrado!");
@@ -48,7 +48,7 @@ public class MenuConsole
             else if (opcao == 2)
             {
                 Console.Write("Nome do equipamento: ");
-                string nome = Console.ReadLine();
+                string nome = Console.ReadLine()!;
 
                 if (equipamentos.Cadastrar(nome))
                     Console.WriteLine("Equipamento cadastrado!");
